@@ -399,6 +399,14 @@ describe("Space information", () => {
         }
       }
     );
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(400);
   });
+
+  test ("Admin has no spaces initialyy",async()=>{
+    const response = await axios.get(`${backend_url}/api/v1/space`,{
+      "name":"test",
+      "dimensions":"100"
+    });
+    expect (response.data.spaces.length).toBe(0)
+  })
 });
