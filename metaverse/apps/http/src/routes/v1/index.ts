@@ -5,6 +5,8 @@ import { spaceRouter } from "./space.js";
 import { SigninSchema, SignupSchema } from "../../types/index.js";
 import client from "@repo/db/client";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { JWT_PASSWORD } from "../../config.js";
 
 export const router = Router();
 router.post("/signup", async (req, res) => {
@@ -60,7 +62,19 @@ router.post("/signin", async (req, res) => {
         message: "Invalid password",
       });
     }
-  } catch (e) {}
+    const token = jwt.sign(
+      {
+        userId: user.id,
+        role: user.role,
+      },
+      JWT_PASSWORD,
+    );
+    return res.json({ token });
+  } catch (e) {
+    return res.status(500).json({
+      msg: "Error signing in",
+    });
+  }
 });
 
 router.get("/elements", (req, res) => {});
